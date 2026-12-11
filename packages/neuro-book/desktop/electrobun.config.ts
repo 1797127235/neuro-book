@@ -42,6 +42,9 @@ export default {
         // macOS 的应用图标：iconset 从 brand/logo/06-production/desktop/macos/ 复制，Electrobun 用 iconutil 转成 icns。不签名、
         // 不公证（原生可执行文件带 ad-hoc 签名），第一次打开要在“隐私与安全性”里允许，或 `xattr -dr com.apple.quarantine`。
         mac: {icons: "assets/neurobook.iconset"},
+        // Linux 的桌面项、窗口与任务栏图标：512x512 PNG，从 brand/logo/06-production/desktop/linux/ 复制。
+        // 缺这一项时 Electrobun 生成的 .desktop 不带 Icon=，桌面环境只能显示通用占位图标。
+        linux: {icon: "assets/neurobook.png"},
     },
     release: {
         baseUrl,
