@@ -25,8 +25,9 @@ updated: 2026-12-12
 - 验证：`packages/nb-ui` 的 `bun run test` 56 个文件、733 条通过；`bun run docs:check` 通过；`bun run governance:check` 通过。无头 WebKitGTK 2.52.6 在 1280×900 量到短内容面板 92px、正文 34px，长内容面板 765px、正文 707px 且 `scrollHeight` 914px，确认短内容按内容撑开、长内容在正文内滚动；nbook/macos × light/dark 四组合与 390px 视口下正文高度均大于 0。
 - 已用同一提交重新构建 Linux 包，产物内含 `.flex-auto{flex:auto}`。启动安装版做最终确认仍需开发者同意。
 - 生成的 `.desktop` 原先没有 `Icon=`：`electrobun.config.ts` 只配了 Windows 与 macOS 图标。已从 `brand/logo/06-production/desktop/linux/neurobook.png` 复制 512×512 PNG 到 `desktop/assets/neurobook.png`，加 `build.linux.icon`，并同步桌面 README；提交 `578464ca9`。
-- 图标验证：重新构建后 `build/stable-linux-x64/NeuroBook/NeuroBook.desktop` 带 `Icon=appIcon`，`Resources/appIcon.png` 与品牌 PNG 的 sha256 都是 `27fd6340…`；在临时 HOME/XDG 下跑安装器，安装后的 `NeuroBook.desktop` 写成 `Icon=<安装目录>/app/Resources/appIcon.png`，文件同样匹配。没有触碰正式安装。
+- 图标验证：重新构建后 `build/stable-linux-x64/NeuroBook/NeuroBook.desktop` 带 `Icon=appIcon`，`Resources/appIcon.png` 与品牌 PNG 的 sha256 都是 `27fd6340…`；在临时 HOME/XDG 下跑安装器，安装后的 `NeuroBook.desktop` 写成 `Icon=<安装目录>/app/Resources/appIcon.png`，文件同样匹配。
+- 正式安装时发现安装器在未设置 `XDG_DESKTOP_DIR` 的终端里把快捷方式放到 `~/Desktop`，而本机 XDG 桌面是 `~/桌面`，用户看到的旧文件仍没有 `Icon=`；已手动给 `/home/liu/桌面/NeuroBook.desktop` 补上图标路径，并确认该文件 `metadata::trusted: true`。安装器按环境变量选桌面目录的行为记进桌面 README。
 
 ## 下一步
 
-等开发者确认后重装当前构建，确认桌面与开始菜单的 NeuroBook 图标正确，再启动应用实际走一遍“新建作品”表单的打开、输入、取消与长内容滚动；确认后继续摸 Linux 桌面壳的托盘、`nbook://` 协议注册、快捷键、开机自启、更新器与安装包缺口，并把 Linux 写进 `runtime.desktop-shell` 的目标与支持矩阵。
+当前构建已正式安装，`~/桌面/NeuroBook.desktop` 已补图标；等开发者确认后启动安装版，实际走一遍“新建作品”表单的打开、输入、取消与长内容滚动。之后继续摸 Linux 桌面壳的托盘、`nbook://` 协议注册、快捷键、开机自启、更新器与安装包缺口，并把安装器桌面目录选择（`XDG_DESKTOP_DIR` 未设时落到 `~/Desktop`）列入 Linux 缺口，最终把 Linux 写进 `runtime.desktop-shell` 的目标与支持矩阵。
