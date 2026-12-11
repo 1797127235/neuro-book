@@ -3,3 +3,5 @@ build/
 payload/
 artifacts/
 node_modules/
+# Hutch 在本目录留下的依赖缓存与 devkit：构建生成物，不进 Git
+.hutch/

@@ -186,9 +186,13 @@ onBeforeUnmount(() => panelResizeObserver?.disconnect());
                 <span class="i-lucide-x h-4 w-4"></span>
             </IconButton>
         </template>
+        <!--
+            正文用 flex-auto（flex-basis: auto）而不是 flex-1（0%）：面板高度是 fit-content，WebKit 在 auto 高度里会把
+            0 基准的正文压成 0 高，只剩上下内边距（设计语言坑 #94）。改成 auto 后，短内容按内容撑开，长内容仍由 max-height 收住并滚动。
+        -->
         <div
             ref="body"
-            class="nb-dialog__body min-h-0 flex-1 overflow-y-auto leading-relaxed"
+            class="nb-dialog__body min-h-0 flex-auto overflow-y-auto leading-relaxed"
             :class="props.bodyClass"
             :style="bodyStyle"
             data-dialog-body
